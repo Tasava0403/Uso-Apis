@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Multimedia</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>HTML Showroom Tecnm</strong>
+    <span class="muted">Multimedia</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Menú">
+    <nav class="menu">
+      <a href="typography.html">Texto</a>
+      <a href="links.html">Links</a>
+      <a href="buttons.html">Botones</a>
+      <a href="forms.html">Formularios</a>
+      <a href="lists.html">Listas</a>
+      <a href="tables.html">Tablas</a>
+      <a href="media.html">Multimedia</a>
+      <a href="extras.html">Extras</a>
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    
+<section class="card">
+  <h1>Multimedia</h1>
+  <p class="hint">Imágenes, video, audio, figure/figcaption e iframe.</p>
+</section>
+
+<section class="card">
+  <h2>Imagen</h2>
+  <figure>
+    <img
+      src="https://via.placeholder.com/900x200.png?text=Imagen+de+ejemplo"
+      alt="Imagen de ejemplo"
+      style="width:100%; border-radius:12px; border:1px solid #eee;"
+    />
+    <figcaption>Figure + figcaption (con alt para accesibilidad).</figcaption>
+  </figure>
+  <p class="small">Si no hay internet en salón, reemplaza la URL por una imagen local.</p>
+</section>
+
+<section class="card">
+  <h2>Video (demo)</h2>
+  <video controls width="100%" style="border-radius:12px; border:1px solid #eee;">
+    <source src="" type="video/mp4" />
+    Tu navegador no soporta video.
+  </video>
+  <p class="small">Para que funcione, agrega un archivo mp4 local y pon la ruta en src.</p>
+</section>
+
+<section class="card">
+  <h2>Audio (demo)</h2>
+  <audio controls style="width:100%;">
+    <source src="" type="audio/mpeg" />
+    Tu navegador no soporta audio.
+  </audio>
+  <p class="small">Para que funcione, agrega un archivo mp3 local y pon la ruta en src.</p>
+</section>
+
+<section class="card">
+  <h2>Iframe (embed)</h2>
+  <iframe
+    title="Ejemplo"
+    src="https://example.com"
+    style="width:100%; height:250px; border:1px solid #eee; border-radius:12px;"
+  ></iframe>
+  <p class="small">Algunos sitios bloquean iframes. example.com funciona para demo.</p>
+</section>
+
+  </main>
+</div>
+</body>
+</html>

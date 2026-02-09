@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formularios</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>HTML Showroom Tecnm</strong>
+    <span class="muted">Formularios</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Menú">
+    <nav class="menu">
+      <a href="typography.html">Texto</a>
+      <a href="links.html">Links</a>
+      <a href="buttons.html">Botones</a>
+      <a href="forms.html">Formularios</a>
+      <a href="lists.html">Listas</a>
+      <a href="tables.html">Tablas</a>
+      <a href="media.html">Multimedia</a>
+      <a href="extras.html">Extras</a>
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    
+<section class="card">
+  <h1>Formularios</h1>
+  <p class="hint">Inputs y controles más comunes en apps web.</p>
+</section>
+
+<section class="card">
+  <h2>Formulario completo (demo)</h2>
+  <form action="#" method="get">
+    <div class="grid">
+      <div class="kv">
+        <label for="f-text">Text</label>
+        <input id="f-text" name="text" type="text" placeholder="Ej. Juan Pérez" required />
+        <div class="hint">required</div>
+      </div>
+
+      <div class="kv">
+        <label for="f-search">Search</label>
+        <input id="f-search" name="search" type="search" placeholder="Buscar..." />
+      </div>
+
+      <div class="kv">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" placeholder="correo@dominio.com" />
+      </div>
+
+      <div class="kv">
+        <label for="f-password">Password</label>
+        <input id="f-password" name="password" type="password" placeholder="••••••••" minlength="6" />
+        <div class="hint">minlength=6</div>
+      </div>
+
+      <div class="kv">
+        <label for="f-tel">Tel</label>
+        <input id="f-tel" name="tel" type="tel" placeholder="+52 771..." />
+      </div>
+
+      <div class="kv">
+        <label for="f-url">URL</label>
+        <input id="f-url" name="url" type="url" placeholder="https://..." />
+      </div>
+
+      <div class="kv">
+        <label for="f-number">Number</label>
+        <input id="f-number" name="number" type="number" min="0" max="100" value="25" />
+        <div class="hint">min/max</div>
+      </div>
+
+      <div class="kv">
+        <label for="f-range">Range</label>
+        <input id="f-range" name="range" type="range" min="0" max="10" value="6" />
+      </div>
+
+      <div class="kv">
+        <label for="f-date">Date</label>
+        <input id="f-date" name="date" type="date" />
+      </div>
+
+      <div class="kv">
+        <label for="f-time">Time</label>
+        <input id="f-time" name="time" type="time" />
+      </div>
+
+      <div class="kv">
+        <label for="f-datetime">Datetime-local</label>
+        <input id="f-datetime" name="datetime" type="datetime-local" />
+      </div>
+
+      <div class="kv">
+        <label for="f-month">Month</label>
+        <input id="f-month" name="month" type="month" />
+      </div>
+
+      <div class="kv">
+        <label for="f-week">Week</label>
+        <input id="f-week" name="week" type="week" />
+      </div>
+
+      <div class="kv">
+        <label for="f-color">Color</label>
+        <input id="f-color" name="color" type="color" value="#00aaff" />
+      </div>
+
+      <div class="kv">
+        <label for="f-file">File</label>
+        <input id="f-file" name="file" type="file" />
+        <div class="hint">Para archivos</div>
+      </div>
+
+      <div class="kv">
+        <label for="f-hidden">Hidden</label>
+        <input id="f-hidden" name="hiddenField" type="hidden" value="abc123" />
+        <div class="hint">No se ve, pero se envía</div>
+      </div>
+
+      <div class="kv">
+        <label for="f-readonly">Readonly</label>
+        <input id="f-readonly" type="text" value="Solo lectura" readonly />
+      </div>
+
+      <div class="kv">
+        <label for="f-disabled">Disabled</label>
+        <input id="f-disabled" type="text" value="Deshabilitado" disabled />
+      </div>
+    </div>
+
+    <hr>
+
+    <section class="card" style="border-radius: 12px; border-style: dashed;">
+      <h3>Select / Combo</h3>
+      <div class="grid">
+        <div class="kv">
+          <label for="f-select">Select simple</label>
+          <select id="f-select" name="role">
+            <option value="">-- Elige --</option>
+            <option>Alumno</option>
+            <option>Profesor</option>
+            <option>Admin</option>
+          </select>
+        </div>
+
+        <div class="kv">
+          <label for="f-select2">Select con optgroup</label>
+          <select id="f-select2" name="grouped">
+            <optgroup label="Grupo A">
+              <option>A1</option>
+              <option>A2</option>
+            </optgroup>
+            <optgroup label="Grupo B">
+              <option>B1</option>
+              <option>B2</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="kv">
+          <label for="f-multi">Select múltiple</label>
+          <select id="f-multi" name="multi" multiple size="4">
+            <option>Uno</option>
+            <option>Dos</option>
+            <option>Tres</option>
+            <option>Cuatro</option>
+          </select>
+          <div class="hint">multiple + size</div>
+        </div>
+
+        <div class="kv">
+          <label for="f-city">Datalist (autocompletar)</label>
+          <input id="f-city" name="city" list="cities" placeholder="Escribe una ciudad..." />
+          <datalist id="cities">
+            <option value="Pachuca"></option>
+            <option value="CDMX"></option>
+            <option value="Guadalajara"></option>
+            <option value="Monterrey"></option>
+          </datalist>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="border-radius: 12px; border-style: dashed;">
+      <h3>Checkbox / Radio</h3>
+      <div class="grid">
+        <div>
+          <div class="row">
+            <input id="cb-terms" name="terms" type="checkbox" required />
+            <label for="cb-terms">Acepto términos (required)</label>
+          </div>
+          <div class="row">
+            <input id="cb-news" name="news" type="checkbox" checked />
+            <label for="cb-news">Recibir noticias</label>
+          </div>
+        </div>
+
+        <fieldset style="border:1px solid #eee; border-radius:12px; padding:10px;">
+          <legend class="small">Plan (radio)</legend>
+          <div class="row">
+            <input id="r-basic" name="plan" type="radio" value="basic" checked />
+            <label for="r-basic">Básico</label>
+          </div>
+          <div class="row">
+            <input id="r-pro" name="plan" type="radio" value="pro" />
+            <label for="r-pro">Pro</label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card" style="border-radius: 12px; border-style: dashed;">
+      <h3>Textarea</h3>
+      <label for="f-textarea">Comentarios</label>
+      <textarea id="f-textarea" name="comments" rows="4" placeholder="Escribe aquí..."></textarea>
+    </section>
+
+    <div class="row">
+      <button type="submit">Enviar</button>
+      <button type="reset">Limpiar</button>
+      <button type="button" disabled>Disabled</button>
+    </div>
+  </form>
+
+  <p class="small">Nota: esto no guarda nada (no hay backend). En Spring Boot sería un POST.</p>
+</section>
+
+  </main>
+</div>
+</body>
+</html>

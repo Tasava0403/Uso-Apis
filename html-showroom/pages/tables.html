@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tablas</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>HTML Showroom Tecnm</strong>
+    <span class="muted">Tablas</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Menú">
+    <nav class="menu">
+      <a href="typography.html">Texto</a>
+      <a href="links.html">Links</a>
+      <a href="buttons.html">Botones</a>
+      <a href="forms.html">Formularios</a>
+      <a href="lists.html">Listas</a>
+      <a href="tables.html">Tablas</a>
+      <a href="media.html">Multimedia</a>
+      <a href="extras.html">Extras</a>
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    
+<section class="card">
+  <h1>Tablas</h1>
+  <p class="hint">Tablas típicas de sistemas: listado con header, footer y caption.</p>
+</section>
+
+<section class="card">
+  <table>
+    <caption class="small">Tabla de ejemplo: alumnos</caption>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Estatus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Juan</td>
+        <td>juan@correo.com</td>
+        <td><span class="badge">Activo</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Ana</td>
+        <td>ana@correo.com</td>
+        <td><span class="badge">Inactivo</span></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4" class="small">Total: 2 registros</td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Tabla con columnas combinadas</h2>
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2">Producto</th>
+        <th colspan="2">Precios</th>
+      </tr>
+      <tr>
+        <th>MXN</th>
+        <th>USD</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Café</td>
+        <td>50</td>
+        <td>3</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+  </main>
+</div>
+</body>
+</html>

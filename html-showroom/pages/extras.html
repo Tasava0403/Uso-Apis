@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Extras</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>HTML Showroom Tecnm</strong>
+    <span class="muted">Extras</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Menú">
+    <nav class="menu">
+      <a href="typography.html">Texto</a>
+      <a href="links.html">Links</a>
+      <a href="buttons.html">Botones</a>
+      <a href="forms.html">Formularios</a>
+      <a href="lists.html">Listas</a>
+      <a href="tables.html">Tablas</a>
+      <a href="media.html">Multimedia</a>
+      <a href="extras.html">Extras</a>
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    
+<section class="card">
+  <h1>Extras útiles</h1>
+  <p class="hint">Elementos que aparecen en proyectos reales (y casi nadie enseña).</p>
+</section>
+
+<section class="card">
+  <h2>Details / Summary</h2>
+  <details>
+    <summary>Ver más información</summary>
+    <p>Esto sirve para secciones colapsables sin JavaScript.</p>
+  </details>
+</section>
+
+<section class="card">
+  <h2>Progress y Meter</h2>
+  <div class="grid">
+    <div>
+      <label>Progress (carga)</label>
+      <progress value="60" max="100" style="width:100%;"></progress>
+      <p class="small">Representa progreso de una tarea.</p>
+    </div>
+    <div>
+      <label>Meter (medición)</label>
+      <meter value="0.7" min="0" max="1" style="width:100%;"></meter>
+      <p class="small">Representa una medición (nivel, score, etc.).</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Dialog (modal nativo)</h2>
+  <p class="small">Nota: para abrir/cerrar normalmente se usa JS. Aquí queda como ejemplo.</p>
+  <dialog open>
+    <p><strong>Dialog abierto</strong> (solo demo).</p>
+    <p class="small">En una app real, lo controlas con JavaScript.</p>
+  </dialog>
+</section>
+
+<section class="card">
+  <h2>Elementos semánticos de layout</h2>
+  <p>Los más usados para estructura:</p>
+  <div class="row">
+    <span class="badge">&lt;header&gt;</span>
+    <span class="badge">&lt;nav&gt;</span>
+    <span class="badge">&lt;main&gt;</span>
+    <span class="badge">&lt;section&gt;</span>
+    <span class="badge">&lt;article&gt;</span>
+    <span class="badge">&lt;aside&gt;</span>
+    <span class="badge">&lt;footer&gt;</span>
+  </div>
+</section>
+
+  </main>
+</div>
+</body>
+</html>

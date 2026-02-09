@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Formularios - HTML Showroom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <style>
+    .sidebar { min-height: calc(100vh - 56px); }
+    pre code { display:block; padding: 12px; }
+  </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="../index.html">HTML Showroom TECNM</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav" aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="topNav">
+      <span class="navbar-text text-white-50 ms-lg-2">Formularios</span>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid">
+  <div class="row">
+    <aside class="col-12 col-md-3 col-lg-2 bg-white border-end sidebar p-0">
+      <div class="p-3 border-bottom">
+        <div class="fw-semibold">Secciones</div>
+        <div class="small text-muted">Bootstrap 5</div>
+      </div>
+      <div class="list-group list-group-flush">
+  <a class="list-group-item list-group-item-action" href="../pages/typography.html">Texto</a>
+  <a class="list-group-item list-group-item-action" href="../pages/links.html">Links</a>
+  <a class="list-group-item list-group-item-action" href="../pages/buttons.html">Botones</a>
+  <a class="list-group-item list-group-item-action" href="../pages/forms.html">Formularios</a>
+  <a class="list-group-item list-group-item-action" href="../pages/lists.html">Listas</a>
+  <a class="list-group-item list-group-item-action" href="../pages/tables.html">Tablas</a>
+  <a class="list-group-item list-group-item-action" href="../pages/media.html">Multimedia</a>
+  <a class="list-group-item list-group-item-action" href="../pages/extras.html">Extras</a>
+  <a class="list-group-item list-group-item-action" href="../index.html">Inicio</a>
+</div>
+      <div class="p-3 small text-muted">
+        Tip: hoy es multi-page. En Angular esto sería Router (SPA).
+      </div>
+    </aside>
+
+    <main class="col-12 col-md-9 col-lg-10 p-3 p-md-4">
+      
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h1 class="h4 mb-2">Formularios</h1>
+    <p class="text-muted mb-0">Inputs populares + validaciones HTML5 + selects + checks.</p>
+  </div>
+</div>
+
+<form class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h5 mb-3">Controles comunes</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label" for="t1">Texto (required)</label>
+        <input class="form-control" id="t1" type="text" placeholder="Ej. Juan" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="e1">Email</label>
+        <input class="form-control" id="e1" type="email" placeholder="correo@dominio.com">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="p1">Password (minlength 6)</label>
+        <input class="form-control" id="p1" type="password" minlength="6" placeholder="••••••••">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="n1">Number (0-100)</label>
+        <input class="form-control" id="n1" type="number" min="0" max="100" value="25">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label" for="d1">Date</label>
+        <input class="form-control" id="d1" type="date">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="ti1">Time</label>
+        <input class="form-control" id="ti1" type="time">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="c1">Color</label>
+        <input class="form-control form-control-color" id="c1" type="color" value="#0d6efd" title="Choose your color">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="s1">Select (Combo)</label>
+        <select class="form-select" id="s1">
+          <option value="">-- Elige --</option>
+          <option>Alumno</option>
+          <option>Profesor</option>
+          <option>Admin</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="dl1">Datalist (autocompletar)</label>
+        <input class="form-control" id="dl1" list="cities" placeholder="Escribe una ciudad...">
+        <datalist id="cities">
+          <option value="Pachuca"></option>
+          <option value="CDMX"></option>
+          <option value="Guadalajara"></option>
+          <option value="Monterrey"></option>
+        </datalist>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label" for="ta1">Textarea</label>
+        <textarea class="form-control" id="ta1" rows="4" placeholder="Comentarios..."></textarea>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="f1">File</label>
+        <input class="form-control" id="f1" type="file">
+        <div class="form-text">Para que vean el control de archivos.</div>
+      </div>
+
+      <div class="col-12">
+        <div class="form-check">
+          <input class="form-check-input" id="cb1" type="checkbox" required>
+          <label class="form-check-label" for="cb1">Acepto términos (required)</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" id="cb2" type="checkbox" checked>
+          <label class="form-check-label" for="cb2">Recibir notificaciones</label>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <div class="fw-semibold mb-2">Radio</div>
+        <div class="form-check">
+          <input class="form-check-input" id="r1" name="plan" type="radio" checked>
+          <label class="form-check-label" for="r1">Básico</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" id="r2" name="plan" type="radio">
+          <label class="form-check-label" for="r2">Pro</label>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-primary" type="submit">Enviar</button>
+      <button class="btn btn-outline-secondary" type="reset">Limpiar</button>
+      <button class="btn btn-outline-danger" type="button" disabled>Disabled</button>
+    </div>
+
+    <div class="alert alert-info mt-3 mb-0">
+      Nota: esto no guarda nada. En Spring Boot sería un <strong>POST</strong>.
+    </div>
+  </div>
+</form>
+
+      <footer class="mt-4 small text-muted">
+        © 2026 - HTML Showroom (Bootstrap)
+      </footer>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

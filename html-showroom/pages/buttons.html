@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Botones</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>HTML Showroom Tecnm</strong>
+    <span class="muted">Botones</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Menú">
+    <nav class="menu">
+      <a href="typography.html">Texto</a>
+      <a href="links.html">Links</a>
+      <a href="buttons.html">Botones</a>
+      <a href="forms.html">Formularios</a>
+      <a href="lists.html">Listas</a>
+      <a href="tables.html">Tablas</a>
+      <a href="media.html">Multimedia</a>
+      <a href="extras.html">Extras</a>
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    
+<section class="card">
+  <h1>Botones</h1>
+  <p class="hint">Regla: <code>&lt;button&gt;</code> para acciones. <code>&lt;a&gt;</code> para navegar.</p>
+</section>
+
+<section class="card">
+  <h2>Tipos</h2>
+  <div class="row">
+    <button type="button">Button</button>
+    <button type="submit">Submit</button>
+    <button type="reset">Reset</button>
+    <button type="button" disabled>Disabled</button>
+  </div>
+  <p class="small">En formularios, si no especificas <code>type</code>, el default suele ser submit.</p>
+</section>
+
+<section class="card">
+  <h2>Estados comunes</h2>
+  <div class="row">
+    <button type="button">Normal</button>
+    <button type="button" aria-pressed="true">Toggle (aria-pressed)</button>
+    <button type="button" disabled>Deshabilitado</button>
+  </div>
+  <p class="hint">Accesibilidad: para toggles, considera <code>aria-pressed</code>.</p>
+</section>
+
+  </main>
+</div>
+</body>
+</html>

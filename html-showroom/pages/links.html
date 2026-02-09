@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Links</title>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>HTML Showroom Tecnm</strong>
+    <span class="muted">Links</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Menú">
+    <nav class="menu">
+      <a href="typography.html">Texto</a>
+      <a href="links.html">Links</a>
+      <a href="buttons.html">Botones</a>
+      <a href="forms.html">Formularios</a>
+      <a href="lists.html">Listas</a>
+      <a href="tables.html">Tablas</a>
+      <a href="media.html">Multimedia</a>
+      <a href="extras.html">Extras</a>
+      <a href="../index.html">Inicio</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+    
+<section class="card">
+  <h1>Links</h1>
+  <p class="hint">Usa <code>&lt;a&gt;</code> para navegación, no para acciones tipo “guardar”.</p>
+</section>
+
+<section class="card">
+  <h2>Links internos</h2>
+  <div class="row">
+    <a href="../index.html">Regresar al inicio</a>
+    <a href="forms.html">Ir a Formularios</a>
+    <a href="#ancla">Ir a un ancla</a>
+  </div>
+  <p id="ancla" class="small">Llegaste al ancla ✅</p>
+</section>
+
+<section class="card">
+  <h2>Links externos</h2>
+  <div class="row">
+    <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML</a>
+    <span class="badge">target="_blank" + rel="noopener"</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>mailto y tel</h2>
+  <div class="row">
+    <a href="mailto:juanmotaavila@gmail.com">Enviar correo</a>
+    <a href="tel:+527713978488">Llamar</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Descarga</h2>
+  <p class="small">Ejemplo de link de descarga (requiere que el archivo exista).</p>
+  <a href="../assets/css/app.css" download>Descargar app.css</a>
+</section>
+
+  </main>
+</div>
+</body>
+</html>

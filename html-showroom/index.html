@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Showroom - Dashboard</title>
+  <!--Declaración de css --> 
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>HTML Showroom Tecnm</strong>
+      <span class="muted">Componentes comunes (multi-page)</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Menú">
+      <nav class="menu">
+        <a href="pages/typography.html">Texto</a>
+        <a href="pages/links.html">Links</a>
+        <a href="pages/buttons.html">Botones</a>
+        <a href="pages/forms.html">Formularios</a>
+        <a href="pages/lists.html">Listas</a>
+        <a href="pages/tables.html">Tablas</a>
+        <a href="pages/media.html">Multimedia</a>
+        <a href="pages/extras.html">Extras</a>
+      </nav>
+
+      <div class="tip">
+        Tip: hoy es navegación “multi-page”. En Angular esto será routing en una SPA.
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="card">
+        <h1>Bienvenidos</h1>
+        <p>
+          Este proyecto es un “showroom” de HTML. Cada opción del menú abre una pantalla
+          con los elementos más comunes.
+        </p>
+        <ul class="bullets">
+          <li>HTML: estructura</li>
+          <li>CSS: presentación</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Cómo usarlo en clase</h2>
+        <ol class="bullets">
+          <li>Abre <code>index.html</code> en el navegador.</li>
+          <li>Navega por secciones.</li>
+          <li>Pide que identifiquen qué elementos se “volverían dinámicos” en Angular.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
