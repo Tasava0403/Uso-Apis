@@ -1,0 +1,67 @@
+<section style="font-family: Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 16px;">
+  <h1>{{ title }}</h1>
+
+  <hr />
+
+  <h2>1) Interacción básica</h2>
+
+  <label for="nameInput">Nombre:</label>
+  <input
+    id="nameInput"
+    type="text"
+    [(ngModel)]="name"
+    placeholder="Escribe tu nombre"
+    style="display: block; margin: 8px 0 12px; padding: 8px; width: 100%;"
+  />
+
+  <p>Valor actual: <strong>{{ name }}</strong></p>
+
+  <button (click)="sayHello()" style="padding: 8px 12px;">
+    Saludar
+  </button>
+
+  <hr style="margin: 24px 0;" />
+
+  <h2>2) Lista de productos (datos simulados)</h2>
+
+  <label for="productInput">Nuevo producto:</label>
+  <input
+    id="productInput"
+    type="text"
+    [(ngModel)]="newProduct"
+    placeholder="Ej: Galletas"
+    style="display: block; margin: 8px 0 12px; padding: 8px; width: 100%;"
+  />
+
+  <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+    <button (click)="addProduct()" style="padding: 8px 12px;">
+      Agregar
+    </button>
+
+    <button (click)="clearProducts()" style="padding: 8px 12px;">
+      Limpiar
+    </button>
+
+    <button (click)="resetProducts()" style="padding: 8px 12px;">
+      Restaurar
+    </button>
+  </div>
+
+  <p>Total de productos: <strong>{{ products.length }}</strong></p>
+
+  <ul>
+    <li *ngFor="let p of products">
+      {{ p }}
+    </li>
+  </ul>
+
+  <p *ngIf="products.length === 0" style="color: #555;">
+    No hay productos para mostrar.
+  </p>
+
+  <hr style="margin: 24px 0;" />
+
+  <p style="color: #555;">
+    Nota: Actualmente los datos están simulados. En próximas clases, la lista puede venir de un API y se mostrará con la misma estructura.
+  </p>
+</section>
