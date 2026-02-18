@@ -1,0 +1,45 @@
+<div class="container">
+
+  <h1>Rick & Morty Character Finder (Teaching)</h1>
+
+  <div class="form">
+    <label for="cid">Character ID:</label>
+
+    <input
+      id="cid"
+      type="number"
+      min="1"
+      [(ngModel)]="characterId"
+      (keyup.enter)="load()" />
+
+    <button (click)="load()" [disabled]="loading">Buscar</button>
+  </div>
+
+  <p *ngIf="loading">Cargando...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <div *ngIf="character" class="card">
+    <img [src]="character.image" [alt]="character.name" />
+
+    <div class="info">
+      <h2>{{ character.name }}</h2>
+      <p><b>Status:</b> {{ character.status }}</p>
+      <p><b>Species:</b> {{ character.species }}</p>
+      <p><b>Gender:</b> {{ character.gender }}</p>
+      <p><b>Origin:</b> {{ character.origin?.name }}</p>
+      <p><b>Location:</b> {{ character.location?.name }}</p>
+      <p><b>Episodes:</b> {{ character.episode?.length }}</p>
+    </div>
+  </div>
+  <p class="note">
+    Endpoint:
+<span class="mono">
+  GET https://rickandmortyapi.com/api/character/{{ '{' }}id{{ '}' }}
+</span>
+
+  </p>
+
+</div>
