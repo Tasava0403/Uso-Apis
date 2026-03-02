@@ -25,6 +25,6 @@ export class CrudCrudPostsService {
   createPost(baseUrl: string, payload: CreatePostRequest): Observable<PostResponse> {
     // baseUrl ejemplo: https://crudcrud.com/api/TU_TOKEN
     const url = `${baseUrl}/posts`;
-    return this.http.<PostResponse>(url, payload);
+    return this.http.post<PostResponse>(url, payload);
   }
 }

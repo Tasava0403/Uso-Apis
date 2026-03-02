@@ -40,5 +40,105 @@
     <h2>✅ Creado</h2>
     <pre>{{ createdPost | json }}</pre>
   </div>
+  <!-- **************************************GET************************************************** -->
 
+  <h1>GET Demo (CrudCrud)</h1>
+
+  <div class="form">
+    <label>Token</label>
+    <input
+      type="text"
+      [(ngModel)]="getToken"
+      placeholder="Ingresa tu token"
+    />
+  </div>
+
+  <div class="form">
+    <label>Id Generado</label>
+    <input
+      type="text"
+      [(ngModel)]="getId"
+      placeholder="Ingresa tu id"
+    />
+  </div>
+
+  <div class="form">
+    <button (click)="getApi()" [disabled]="cargando()">
+      {{ cargando() ? 'Buscando...' : 'Obtener GET' }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <p *ngIf="state() === 'error'" class="error">
+    {{ errorgetMsg() }}
+  </p>
+
+  <!-- Resultado -->
+  <div *ngIf="state() === 'success'" class="card">
+    <h2>Resultado</h2>
+    <pre>{{ datosget() | json }}</pre>
+  </div>
+
+  <br>
+  <!-- **************************************DELETE************************************************** -->
+  <h1>DELETE Demo (CrudCrud)</h1>
+
+  <div class="form">
+    <label>API Base URL (CrudCrud)</label>
+    <input
+      type="text"
+      [(ngModel)]="apiBaseUrl"
+      placeholder="https://crudcrud.com/api/XXXX/{id}"
+    />
+  </div>
+
+  <div class="form">
+
+    <button (click)="sendPost()" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Obtener GET' }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Resultado del POST -->
+  <div *ngIf="createdPost" class="card">
+    <h2>✅ Creado</h2>
+    <pre>{{ createdPost | json }}</pre>
+  </div>
+  <!-- **************************************PUT************************************************** -->
+
+    <h1>PUT Demo (CrudCrud)</h1>
+
+  <div class="form">
+    <label>API Base URL (CrudCrud)</label>
+    <input
+      type="text"
+      [(ngModel)]="apiBaseUrl"
+      placeholder="https://crudcrud.com/api/XXXX/{id}"
+    />
+  </div>
+
+  <div class="form">
+
+    <button (click)="sendPost()" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Obtener GET' }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Resultado del POST -->
+  <div *ngIf="createdPost" class="card">
+    <h2>✅ Creado</h2>
+    <pre>{{ createdPost | json }}</pre>
+  </div>
+
+  <br>
 </div>

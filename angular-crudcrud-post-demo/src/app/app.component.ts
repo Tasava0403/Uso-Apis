@@ -1,12 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, ChangeDetectorRef, NgZone } from '@angular/core';
+import { Component, ChangeDetectorRef, NgZone, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { CrudCrudPostsService, CreatePostRequest, PostResponse} from './crudcrud-posts.service';
+import { Datos, GetCrudcrud} from './get.service';
 
-import {
-  CrudCrudPostsService,
-  CreatePostRequest,
-  PostResponse
-} from './crudcrud-posts.service';
+type LoadState = 'idle' | 'loading' | 'success' | 'error' | 'cargando';
 
 @Component({
   selector: 'app-root',
@@ -36,7 +34,8 @@ export class AppComponent {
   constructor(
     private postsApi: CrudCrudPostsService,
     private cdr: ChangeDetectorRef,
-    private zone: NgZone
+    private zone: NgZone,
+    private crudService: GetCrudcrud
   ) {}
 
   // Se ejecuta al presionar el botón "Enviar POST"
@@ -73,6 +72,47 @@ export class AppComponent {
           console.error(err);
           this.cdr.detectChanges();
         });
+      }
+    });
+  }
+  //******************************************+ */
+  getToken: string = '';
+  getId: string = '';
+
+  state = signal<LoadState>('idle');
+  datosget = signal<Datos[] | null>(null);
+  errorgetMsg = signal<string>('');
+
+  cargando = computed(() => this.state() === 'loading');
+
+  getApi(): void {
+    const token = this.getToken.trim();
+    const id = this.getId.trim();
+
+    if (!token) {
+      this.errorgetMsg.set('Debe ingresar un token válido.');
+      return;
+    }
+
+    this.state.set('loading');
+    this.errorgetMsg.set('');
+    this.datosget.set(null);
+
+    this.crudService.getBusqueda(token, id).subscribe({
+      next: (data) => {
+        this.datosget.set(data);
+        this.state.set('success');
+      },
+      error: (err) => {
+        const msg =
+          err?.status === 404
+            ? 'Recurso no encontrado (404).'
+            : err?.message
+            ? String(err.message)
+            : 'Error desconocido llamando la API.';
+
+        this.errorgetMsg.set(msg);
+        this.state.set('error');
       }
     });
   }
