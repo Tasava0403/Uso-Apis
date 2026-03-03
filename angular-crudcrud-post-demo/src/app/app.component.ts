@@ -14,7 +14,9 @@ type LoadState = 'idle' | 'loading' | 'success' | 'error' | 'cargando';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-
+  //Delete 
+deleteId: string = '';
+deleteMessage: string = '';
   // URL base del API (pégala aquí o desde el input cuando expire tu token)
   apiBaseUrl: string = 'https://crudcrud.com/api/PEGA_AQUI_TU_TOKEN';
 
@@ -113,6 +115,37 @@ export class AppComponent {
 
         this.errorgetMsg.set(msg);
         this.state.set('error');
+      }
+    });
+  }
+ //Delete------------------------------------------------------------------
+  sendDelete(): void {
+  this.errorMessage = '';
+  this.deleteMessage = '';
+
+  if (!this.apiBaseUrl.trim()) {
+    this.errorMessage = 'La URL del API es obligatoria.';
+    return;
+  }
+
+  if (!this.deleteId.trim()) {
+    this.errorMessage = 'Debes ingresar el _id del post a eliminar.';
+    return;
+  }
+
+  this.loading = true;
+
+  this.postsApi.deletePost(this.apiBaseUrl.trim(), this.deleteId.trim())
+    .subscribe({
+      next: () => {
+        this.loading = false;
+        this.deleteMessage = 'Post eliminado correctamente.';
+        this.deleteId = '';
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage = 'Error al hacer DELETE. Verifica el ID.';
+        console.error(err);
       }
     });
   }

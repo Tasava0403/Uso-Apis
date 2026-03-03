@@ -27,4 +27,9 @@ export class CrudCrudPostsService {
     const url = `${baseUrl}/posts`;
     return this.http.post<PostResponse>(url, payload);
   }
+      //DELETE--------------------------------------------------------------------------------
+  deletePost(baseUrl: string, id: string): Observable<void> {
+    const url = `${baseUrl}/posts/${id}`;
+    return this.http.delete<void>(url);
+  }
 }

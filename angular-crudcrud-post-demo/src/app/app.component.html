@@ -81,33 +81,35 @@
 
   <br>
   <!-- **************************************DELETE************************************************** -->
-  <h1>DELETE Demo (CrudCrud)</h1>
+      <h1>DELETE Demo (CrudCrud)</h1>
 
   <div class="form">
     <label>API Base URL (CrudCrud)</label>
     <input
       type="text"
       [(ngModel)]="apiBaseUrl"
-      placeholder="https://crudcrud.com/api/XXXX/{id}"
+      placeholder="https://crudcrud.com/api/364c1017841f46ddad365e1c166532ed/{id}"
     />
   </div>
 
-  <div class="form">
+    <div class="form">
+      <label>ID del Post (_id)</label>
+      <input type="text" [(ngModel)]="deleteId" />
+    </div>
 
-    <button (click)="sendPost()" [disabled]="loading">
-      {{ loading ? 'Buscando...' : 'Obtener GET' }}
-    </button>
-  </div>
+    <div class="form">
+      <button (click)="sendDelete()" [disabled]="loading">
+        {{ loading ? 'Eliminando...' : 'Eliminar' }}
+      </button>
+    </div>
 
-  <!-- Error -->
-  <p *ngIf="errorMessage" class="error">
-    {{ errorMessage }}
-  </p>
+    <p *ngIf="errorMessage" class="error">
+      {{ errorMessage }}
+    </p>
 
-  <!-- Resultado del POST -->
-  <div *ngIf="createdPost" class="card">
-    <h2>✅ Creado</h2>
-    <pre>{{ createdPost | json }}</pre>
+   <div *ngIf="deleteMessage" class="card">
+    <h2>✅ Eliminado</h2>
+    <pre>{{ deleteMessage}}</pre>
   </div>
   <!-- **************************************PUT************************************************** -->
 
