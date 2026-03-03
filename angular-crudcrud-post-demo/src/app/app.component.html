@@ -87,7 +87,7 @@
     <label>API Base URL (CrudCrud)</label>
     <input
       type="text"
-      [(ngModel)]="apiBaseUrl"
+      [(ngModel)]="DeleteBaseUrl"
       placeholder="https://crudcrud.com/api/364c1017841f46ddad365e1c166532ed/{id}"
     />
   </div>
@@ -98,18 +98,18 @@
     </div>
 
     <div class="form">
-      <button (click)="sendDelete()" [disabled]="loading">
+      <button (click)="sendDelete()" [disabled]="loadingDelete">
         {{ loading ? 'Eliminando...' : 'Eliminar' }}
       </button>
     </div>
 
-    <p *ngIf="errorMessage" class="error">
+    <p *ngIf="deleteErrorMessage" class="error">
       {{ errorMessage }}
     </p>
 
-   <div *ngIf="deleteMessage" class="card">
+   <div *ngIf="deleteErrorMessage" class="card">
     <h2>✅ Eliminado</h2>
-    <pre>{{ deleteMessage}}</pre>
+    <pre>{{ deleteErrorMessage}}</pre>
   </div>
   <!-- **************************************PUT************************************************** -->
 

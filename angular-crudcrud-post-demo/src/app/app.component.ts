@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { CrudCrudPostsService, CreatePostRequest, PostResponse} from './crudcrud-posts.service';
 import { Datos, GetCrudcrud} from './get.service';
 
-type LoadState = 'idle' | 'loading' | 'success' | 'error' | 'cargando';
+type LoadState = 'idle' | 'loading' | 'success' | 'error' | 'cargando' | 'loadingDelete';
 
 @Component({
   selector: 'app-root',
@@ -15,10 +15,10 @@ type LoadState = 'idle' | 'loading' | 'success' | 'error' | 'cargando';
 })
 export class AppComponent {
   //Delete 
-deleteId: string = '';
-deleteMessage: string = '';
+  deleteId: string = '';
   // URL base del API (pégala aquí o desde el input cuando expire tu token)
   apiBaseUrl: string = 'https://crudcrud.com/api/PEGA_AQUI_TU_TOKEN';
+  DeleteBaseUrl: string = 'https://crudcrud.com/api/PEGA_AQUI_TU_TOKEN';
 
   // Datos a enviar en el POST
   form: CreatePostRequest = {
@@ -119,32 +119,33 @@ deleteMessage: string = '';
     });
   }
  //Delete------------------------------------------------------------------
-  sendDelete(): void {
-  this.errorMessage = '';
-  this.deleteMessage = '';
+  deleteErrorMessage: string = '';
+  loadingDelete = false;
+ 
+ sendDelete(): void {
 
-  if (!this.apiBaseUrl.trim()) {
-    this.errorMessage = 'La URL del API es obligatoria.';
+  if (!this.DeleteBaseUrl.trim()) {
+    this.deleteErrorMessage = 'La URL del API es obligatoria.';
     return;
   }
 
   if (!this.deleteId.trim()) {
-    this.errorMessage = 'Debes ingresar el _id del post a eliminar.';
+    this.deleteErrorMessage = 'Debes ingresar el _id del post a eliminar.';
     return;
   }
 
-  this.loading = true;
+  this.loadingDelete = true;
 
-  this.postsApi.deletePost(this.apiBaseUrl.trim(), this.deleteId.trim())
+  this.postsApi.deletePost(this.DeleteBaseUrl.trim(), this.deleteId.trim())
     .subscribe({
       next: () => {
-        this.loading = false;
-        this.deleteMessage = 'Post eliminado correctamente.';
+        this.loadingDelete = false;
+        this.deleteErrorMessage = 'Post eliminado correctamente.';
         this.deleteId = '';
       },
       error: (err) => {
-        this.loading = false;
-        this.errorMessage = 'Error al hacer DELETE. Verifica el ID.';
+        this.loadingDelete = false;
+        this.deleteErrorMessage = 'Error al hacer DELETE. Verifica el ID.';
         console.error(err);
       }
     });
