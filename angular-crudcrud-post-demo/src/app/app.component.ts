@@ -5,7 +5,10 @@ import { FormsModule } from '@angular/forms';
 import {
   CrudCrudPostsService,
   CreatePostRequest,
-  PostResponse
+  PostResponse,
+  PutResponse,
+  CreatePutRequest,
+  CrudCrudPutService
 } from './crudcrud-posts.service';
 
 @Component({
@@ -18,7 +21,7 @@ import {
 export class AppComponent {
 
   // URL base del API (pégala aquí o desde el input cuando expire tu token)
-  apiBaseUrl: string = 'https://crudcrud.com/api/PEGA_AQUI_TU_TOKEN';
+  apiBaseUrl: string = 'https://crudcrud.com/api/364c1017841f46ddad365e1c166532ed';
 
   // Datos a enviar en el POST
   form: CreatePostRequest = {
@@ -29,17 +32,20 @@ export class AppComponent {
 
   // Respuesta del POST
   createdPost: PostResponse | null = null;
+  //Respuesta del PUT
+  createdPut: PutResponse | null = null;
 
   loading = false;
   errorMessage = '';
 
   constructor(
     private postsApi: CrudCrudPostsService,
+    private putsApi: CrudCrudPutService,
     private cdr: ChangeDetectorRef,
     private zone: NgZone
-  ) {}
+  ) { }
 
-  // Se ejecuta al presionar el botón "Enviar POST"
+  // Se ejecuta al presionar el botón "Enviar PUT"
   sendPost(): void {
     this.errorMessage = '';
     this.createdPost = null;
@@ -76,4 +82,46 @@ export class AppComponent {
       }
     });
   }
+
+  //********************************PUT*****************************//
+  // Datos a enviar en el PUT
+  formput: CreatePutRequest = {
+    title: '',
+    body: '',
+    userId: 1
+  };
+
+  // Se ejecuta al presionar el botón "Enviar PUT"
+  postId: string = '';
+  sendPut(): void {
+    this.errorMessage = '';
+    this.createdPut = null;
+
+    if (!this.postId.trim()) {
+      this.errorMessage = 'El ID es obligatorio para hacer PUT';
+      return;
+    }
+
+    this.loading = true;
+
+    this.putsApi.createPut(
+      this.apiBaseUrl.trim(),
+      this.postId,
+      this.formput
+    ).subscribe({
+      next: (res) => {
+        // CrudCrud a menudo devuelve un cuerpo vacío (null) tras un PUT exitoso.
+        // Si es null, formamos el objeto con los datos enviados para que se muestre.
+        this.createdPut = res ? res : { _id: this.postId, ...this.formput };
+        this.loading = false;
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage = 'Error al hacer PUT';
+        console.error(err);
+      }
+    });
+  }
+
+
 }

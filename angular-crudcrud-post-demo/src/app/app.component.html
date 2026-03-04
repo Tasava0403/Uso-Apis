@@ -5,11 +5,7 @@
   <!-- Input para la URL del API -->
   <div class="form">
     <label>API Base URL (CrudCrud)</label>
-    <input
-      type="text"
-      [(ngModel)]="apiBaseUrl"
-      placeholder="https://crudcrud.com/api/XXXX"
-    />
+    <input type="text" [(ngModel)]="apiBaseUrl" placeholder="https://crudcrud.com/api/XXXX" />
   </div>
 
   <hr />
@@ -40,5 +36,97 @@
     <h2>✅ Creado</h2>
     <pre>{{ createdPost | json }}</pre>
   </div>
+  <!-- **************************************GET************************************************** -->
 
+  <h1>GET Demo (CrudCrud)</h1>
+
+  <div class="form">
+    <label>API Base URL (CrudCrud)</label>
+    <input type="text" [(ngModel)]="apiBaseUrl" placeholder="https://crudcrud.com/api/XXXX/{id}" />
+  </div>
+
+  <div class="form">
+
+    <button (click)="sendPost()" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Obtener GET' }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Resultado del POST -->
+  <div *ngIf="createdPost" class="card">
+    <h2>✅ Creado</h2>
+    <pre>{{ createdPost | json }}</pre>
+  </div>
+
+  <br>
+  <!-- **************************************DELETE************************************************** -->
+  <h1>DELETE Demo (CrudCrud)</h1>
+
+  <div class="form">
+    <label>API Base URL (CrudCrud)</label>
+    <input type="text" [(ngModel)]="apiBaseUrl" placeholder="https://crudcrud.com/api/XXXX/{id}" />
+  </div>
+
+  <div class="form">
+
+    <button (click)="sendPost()" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Obtener GET' }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Resultado del POST -->
+  <div *ngIf="createdPost" class="card">
+    <h2>✅ Creado</h2>
+    <pre>{{ createdPost | json }}</pre>
+  </div>
+  <!-- **************************************PUT************************************************** -->
+
+  <h1>PUT Demo (CrudCrud)</h1>
+
+  <div class="form">
+    <label>API Base URL (CrudCrud)</label>
+    <input type="text" [(ngModel)]="apiBaseUrl"
+      placeholder="https://crudcrud.com/api/364c1017841f46ddad365e1c166532ed/{id}/*" />
+  </div>
+  <label>ID del Post</label>
+  <input type="text" [(ngModel)]="postId" placeholder="Pega aquí el _id" />
+
+  <!-- Formulario del PUT -->
+  <div class="form">
+    <label>Título</label>
+    <input type="text" [(ngModel)]="formput.title" placeholder="Título..." />
+
+    <label>Body</label>
+    <textarea [(ngModel)]="formput.body" rows="4" placeholder="Escribe algo..."></textarea>
+
+    <label>UserId</label>
+    <input type="number" [(ngModel)]="formput.userId" />
+
+    <button (click)="sendPut()" [disabled]="loading">
+      {{ loading ? 'Modificando...' : 'Enviar PUT' }}
+    </button>
+  </div>
+
+  <!-- Error -->
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <!-- Resultado del PUT -->
+  <div *ngIf="createdPut" class="card">
+    <h2>✅ Modificado Correctamente</h2>
+    <pre>{{ createdPut| json }}</pre>
+  </div>
+
+  <br>
 </div>

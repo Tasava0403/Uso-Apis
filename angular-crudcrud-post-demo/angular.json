@@ -35,5 +35,8 @@
       }
     }
   },
-  "defaultProject": "crudcrud-post-demo"
+  "defaultProject": "crudcrud-post-demo",
+  "cli": {
+    "analytics": "27f10963-05e3-4833-a68d-3210dfefab2b"
+  }
 }
